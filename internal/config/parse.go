@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"net/url"
+	"slices"
 	"strings"
 )
 
@@ -41,10 +42,8 @@ func (l *loader) str(name, fallback string) string {
 // oneOf returns the variable (or fallback when unset) if it is in allowed.
 func (l *loader) oneOf(name, fallback string, allowed ...string) string {
 	v := l.str(name, fallback)
-	for _, a := range allowed {
-		if v == a {
-			return v
-		}
+	if slices.Contains(allowed, v) {
+		return v
 	}
 	l.fail(name, fmt.Errorf("%w: %s", errNotOneOf, strings.Join(allowed, ", ")))
 
@@ -99,10 +98,8 @@ func (l *loader) checkURL(name, raw string, schemes []string) string {
 
 		return ""
 	}
-	for _, s := range schemes {
-		if u.Scheme == s {
-			return raw
-		}
+	if slices.Contains(schemes, u.Scheme) {
+		return raw
 	}
 	l.fail(
 		name,
