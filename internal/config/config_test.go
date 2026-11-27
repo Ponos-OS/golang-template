@@ -3,8 +3,14 @@ package config_test
 import (
 	"testing"
 
+	"go.uber.org/goleak"
+
 	"github.com/incognick/base/internal/config"
 )
+
+func TestMain(m *testing.M) {
+	goleak.VerifyTestMain(m)
+}
 
 func lookupFrom(env map[string]string) func(string) (string, bool) {
 	return func(k string) (string, bool) {
@@ -43,6 +49,27 @@ func TestLoadValid(t *testing.T) {
 	}
 }
 
+func TestLoadAcceptsOptionalForms(t *testing.T) {
+	const url = "postgresql://localhost/db"
+
+	cfg, err := config.Load(lookupFrom(map[string]string{
+		"DATABASE_URL":                url,
+		"OTEL_ENABLED":                "false",
+		"OTEL_EXPORTER_OTLP_ENDPOINT": " ",
+	}))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	want := config.Config{
+		DatabaseURL: url,
+		Otel:        config.Otel{LogShipping: config.LogShippingStdout},
+	}
+	if *cfg != want {
+		t.Fatalf("got %+v, want %+v", *cfg, want)
+	}
+}
+
 func TestLoadInvalid(t *testing.T) {
 	tests := map[string]map[string]string{
 		"missing database url": {},
@@ -55,6 +82,16 @@ func TestLoadInvalid(t *testing.T) {
 		"bad endpoint": {
 			"DATABASE_URL":                validDB,
 			"OTEL_EXPORTER_OTLP_ENDPOINT": "localhost",
+		},
+		"bad endpoint scheme": {
+			"DATABASE_URL":                validDB,
+			"OTEL_EXPORTER_OTLP_ENDPOINT": "ftp://localhost",
+		},
+		"blank database url":      {"DATABASE_URL": "  "},
+		"unparsable database url": {"DATABASE_URL": "postgres://%zz"},
+		"empty log shipping": {
+			"DATABASE_URL":      validDB,
+			"OTEL_LOG_SHIPPING": "",
 		},
 	}
 	for name, env := range tests {

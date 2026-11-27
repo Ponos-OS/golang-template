@@ -15,6 +15,7 @@ linters:
     - errorlint
     - exhaustive
     - funlen
+    - gochecknoglobals
     - goconst
     - gocognit
     - gocritic
@@ -145,6 +146,7 @@ linters:
             - github.com/incognick/base
             - go.opentelemetry.io
             - go.uber.org/fx
+            - go.uber.org/goleak
     dupl:
       threshold: 150
     errchkjson:
