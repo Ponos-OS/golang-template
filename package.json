@@ -1,0 +1,7 @@
+{
+  "name": "base",
+  "private": true,
+  "devDependencies": {
+    "@ast-grep/cli": "0.51.3"
+  }
+}

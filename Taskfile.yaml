@@ -8,6 +8,7 @@ tasks:
     cmds:
       - go mod download
       - go mod download -modfile=tools/go.mod
+      - npm ci
       - go tool -modfile=tools/go.mod lefthook install
       - cmd: cp --update=none .env.example .env
         ignore_error: true
@@ -16,7 +17,15 @@ tasks:
     cmd: go run ./cmd/server
   lint:check:
     desc: Check formatting and lint without changing files
-    cmd: go tool -modfile=tools/go.mod golangci-lint run
+    cmd: |
+      status=0
+      go tool -modfile=tools/go.mod golangci-lint run || status=1
+      npm exec --no -- ast-grep scan || status=1
+      exit $status
   lint:
     desc: Apply lint fixes and formatting
-    cmd: go tool -modfile=tools/go.mod golangci-lint run --fix
+    cmd: |
+      status=0
+      go tool -modfile=tools/go.mod golangci-lint run --fix || status=1
+      npm exec --no -- ast-grep scan || status=1
+      exit $status
