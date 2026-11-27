@@ -29,3 +29,6 @@ tasks:
       go tool -modfile=tools/go.mod golangci-lint run --fix || status=1
       npm exec --no -- ast-grep scan || status=1
       exit $status
+  test:
+    desc: Run unit tests
+    cmd: go test -v ./...
