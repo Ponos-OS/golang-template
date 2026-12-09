@@ -183,10 +183,13 @@ linters:
       min-complexity: 15
     gocritic:
       disable-all: false
-      enabled-checks: []
+      enabled-checks: [nestingReduce]
       disabled-checks: []
       enabled-tags: []
       disabled-tags: []
+      settings:
+        nestingReduce:
+          bodyWidth: 4
     gocyclo:
       min-complexity: 10
     gosec:
@@ -206,7 +209,7 @@ linters:
     nakedret:
       max-func-lines: 0
     nestif:
-      min-complexity: 5
+      min-complexity: 3
     prealloc:
       simple: true
       range-loops: true
