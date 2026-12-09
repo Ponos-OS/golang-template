@@ -7,9 +7,9 @@ import (
 
 	"go.uber.org/fx"
 
-	"github.com/incognick/base/internal/config"
-	"github.com/incognick/base/internal/logging"
-	"github.com/incognick/base/internal/telemetry"
+	"github.com/kasir-barati/base/internal/config"
+	"github.com/kasir-barati/base/internal/logging"
+	"github.com/kasir-barati/base/internal/telemetry"
 )
 
 // TelemetryProvider starts OpenTelemetry and flushes it on shutdown.

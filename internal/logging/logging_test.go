@@ -10,19 +10,20 @@ import (
 	"go.opentelemetry.io/otel/trace"
 	"go.uber.org/goleak"
 
-	"github.com/incognick/base/internal/logging"
-)
-
-var (
-	traceID = trace.TraceID{1}
-	spanID  = trace.SpanID{2}
+	"github.com/kasir-barati/base/internal/logging"
 )
 
 func TestMain(m *testing.M) {
 	goleak.VerifyTestMain(m)
 }
 
+func ids() (trace.TraceID, trace.SpanID) {
+	return trace.TraceID{1}, trace.SpanID{2}
+}
+
 func spanContext(ctx context.Context) context.Context {
+	traceID, spanID := ids()
+
 	return trace.ContextWithSpanContext(
 		ctx,
 		trace.NewSpanContext(trace.SpanContextConfig{
@@ -44,6 +45,7 @@ func assertContains(t *testing.T, got string, wants ...string) {
 
 func TestNewAddsTraceContext(t *testing.T) {
 	var out bytes.Buffer
+	traceID, spanID := ids()
 
 	logging.New(&out).InfoContext(spanContext(t.Context()), "hello")
 
@@ -99,6 +101,7 @@ func TestDerivedLoggersKeepTraceContext(t *testing.T) {
 	for name, derive := range tests {
 		t.Run(name, func(t *testing.T) {
 			var out bytes.Buffer
+			traceID, spanID := ids()
 
 			derive(logging.New(&out)).
 				InfoContext(spanContext(t.Context()), "hello")

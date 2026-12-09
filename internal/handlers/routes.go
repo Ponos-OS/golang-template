@@ -4,7 +4,7 @@ import (
 	"log/slog"
 	"net/http"
 
-	"github.com/incognick/base/internal/logging"
+	"github.com/kasir-barati/base/internal/logging"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/jmoiron/sqlx"

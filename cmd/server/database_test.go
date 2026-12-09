@@ -5,7 +5,7 @@ import (
 
 	"go.uber.org/fx/fxtest"
 
-	"github.com/incognick/base/internal/config"
+	"github.com/kasir-barati/base/internal/config"
 )
 
 func TestDatabaseProviderUnreachable(t *testing.T) {

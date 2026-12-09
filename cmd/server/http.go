@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/incognick/base/internal/logging"
+	"github.com/kasir-barati/base/internal/logging"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
@@ -16,7 +16,7 @@ import (
 	"go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp"
 	"go.uber.org/fx"
 
-	"github.com/incognick/base/internal/handlers"
+	"github.com/kasir-barati/base/internal/handlers"
 )
 
 const (

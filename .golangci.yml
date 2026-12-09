@@ -130,7 +130,7 @@ linters:
           files: ["$all", "!$test"]
           allow:
             - $gostd
-            - github.com/incognick/base
+            - github.com/kasir-barati/base
             - github.com/go-chi/chi
             - github.com/go-chi/cors
             - github.com/jmoiron/sqlx
@@ -143,7 +143,7 @@ linters:
           files: ["$test"]
           allow:
             - $gostd
-            - github.com/incognick/base
+            - github.com/kasir-barati/base
             - go.opentelemetry.io
             - go.uber.org/fx
             - go.uber.org/goleak
@@ -305,4 +305,4 @@ formatters:
       max-len: 80
     goimports:
       local-prefixes:
-        - github.com/incognick/base
+        - github.com/kasir-barati/base

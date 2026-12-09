@@ -7,7 +7,7 @@ import (
 
 	"github.com/go-chi/chi/v5/middleware"
 
-	"github.com/incognick/base/internal/logging"
+	"github.com/kasir-barati/base/internal/logging"
 )
 
 // requestLogger logs one line per request.

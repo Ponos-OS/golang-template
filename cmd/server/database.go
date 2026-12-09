@@ -7,7 +7,7 @@ import (
 	_ "github.com/lib/pq"
 	"go.uber.org/fx"
 
-	"github.com/incognick/base/internal/config"
+	"github.com/kasir-barati/base/internal/config"
 )
 
 func DatabaseProvider(lc fx.Lifecycle, cfg *config.Config) (*sqlx.DB, error) {

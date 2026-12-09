@@ -3,7 +3,7 @@ package main
 import (
 	"os"
 
-	"github.com/incognick/base/internal/config"
+	"github.com/kasir-barati/base/internal/config"
 )
 
 // ConfigProvider loads and validates the environment. It is the first provider every other one depends on, so a bad environment aborts startup before anything is connected or started.

@@ -8,7 +8,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/incognick/base/internal/logging"
+	"github.com/kasir-barati/base/internal/logging"
 )
 
 func TestRequestLogger(t *testing.T) {

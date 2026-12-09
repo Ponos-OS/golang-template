@@ -6,8 +6,8 @@ import (
 
 	"go.uber.org/fx/fxtest"
 
-	"github.com/incognick/base/internal/config"
-	"github.com/incognick/base/internal/telemetry"
+	"github.com/kasir-barati/base/internal/config"
+	"github.com/kasir-barati/base/internal/telemetry"
 )
 
 func TestTelemetryProvider(t *testing.T) {

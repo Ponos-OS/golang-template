@@ -15,7 +15,7 @@ import (
 	"go.opentelemetry.io/otel/trace/noop"
 	"go.uber.org/fx"
 
-	"github.com/incognick/base/internal/logging"
+	"github.com/kasir-barati/base/internal/logging"
 )
 
 type hookRecorder struct{ hooks []fx.Hook }

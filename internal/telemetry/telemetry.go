@@ -22,7 +22,7 @@ import (
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
 	semconv "go.opentelemetry.io/otel/semconv/v1.43.0"
 
-	"github.com/incognick/base/internal/config"
+	"github.com/kasir-barati/base/internal/config"
 )
 
 const serviceName = "base"

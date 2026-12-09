@@ -5,7 +5,7 @@ import (
 
 	"go.uber.org/goleak"
 
-	"github.com/incognick/base/internal/config"
+	"github.com/kasir-barati/base/internal/config"
 )
 
 func TestMain(m *testing.M) {
